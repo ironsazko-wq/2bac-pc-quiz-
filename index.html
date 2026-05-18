@@ -1,0 +1,1004 @@
+!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physique-Chimie 2BAC PC — Quiz Intégral</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060810;--s1:#0b0f1a;--s2:#111827;--s3:#1a2235;
+  --b1:#1f2d45;--b2:#2a3d5e;
+  --c1:#38bdf8;--c1d:rgba(56,189,248,.1);
+  --c2:#a78bfa;--c2d:rgba(167,139,250,.1);
+  --c3:#34d399;--c3d:rgba(52,211,153,.1);
+  --c4:#fb923c;--c4d:rgba(251,146,60,.1);
+  --red:#f87171;--redd:rgba(248,113,113,.1);
+  --gold:#fbbf24;
+  --txt:#dde6f5;--m1:#5a7099;--m2:#7a90b5;
+  --sh:0 8px 40px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Space Grotesk',sans-serif;
+  background:var(--bg);color:var(--txt);
+  min-height:100vh;padding-bottom:80px;
+  background-image:
+    radial-gradient(ellipse 120% 50% at 50% 0%,rgba(56,189,248,.055) 0%,transparent 55%),
+    radial-gradient(ellipse 70% 40% at 100% 80%,rgba(167,139,250,.04) 0%,transparent 50%),
+    repeating-linear-gradient(0deg,transparent,transparent 47px,rgba(56,189,248,.018) 48px);
+}
+
+/* ── TOP NAV ── */
+.nav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(6,8,16,.9);
+  border-bottom:1px solid var(--b1);
+  backdrop-filter:blur(20px);
+  padding:0 16px;
+}
+.nav-in{
+  max-width:840px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:9px 0;gap:10px;flex-wrap:wrap;
+}
+.nav-brand{
+  display:flex;align-items:center;gap:8px;
+}
+.nav-logo{
+  width:30px;height:30px;border-radius:8px;
+  background:linear-gradient(135deg,var(--c1),var(--c2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;
+}
+.nav-title{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.56rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--c1);line-height:1.3;
+}
+.nav-title small{display:block;color:var(--m1);font-size:.48rem;letter-spacing:1px}
+.nav-stats{display:flex;gap:8px;align-items:center}
+.nstat{
+  font-family:'JetBrains Mono',monospace;font-size:.62rem;
+  display:flex;align-items:center;gap:4px;
+  padding:4px 10px;border-radius:4px;border:1px solid var(--b1);
+  background:var(--s2);
+}
+.nstat .nv{font-size:.9rem;font-weight:700}
+.nstat.nc .nv{color:var(--c3)}
+.nstat.nw .nv{color:var(--red)}
+.nstat.np .nv{color:var(--gold)}
+
+/* ── HERO ── */
+.hero{max-width:840px;margin:0 auto;padding:36px 16px 24px;text-align:center}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:5px 16px;border-radius:20px;
+  background:var(--c1d);border:1px solid rgba(56,189,248,.3);
+  font-family:'JetBrains Mono',monospace;
+  font-size:.55rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--c1);
+  margin-bottom:16px;
+}
+.hero h1{
+  font-family:'Lora',serif;font-style:italic;
+  font-size:clamp(1.9rem,6vw,3.2rem);font-weight:600;
+  line-height:1.08;margin-bottom:8px;
+  background:linear-gradient(130deg,var(--txt) 20%,var(--c1) 55%,var(--c2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.58rem;color:var(--m1);letter-spacing:2px;margin-bottom:20px;
+}
+.hero-counts{
+  display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:24px;
+}
+.hcount{
+  padding:6px 14px;border-radius:6px;
+  border:1px solid var(--b1);background:var(--s2);
+  font-family:'JetBrains Mono',monospace;font-size:.58rem;
+  color:var(--m2);
+}
+.hcount span{display:block;font-size:1.1rem;font-weight:700;color:var(--c1);margin-bottom:2px}
+
+/* ── CHAPTER FILTER ── */
+.fwrap{max-width:840px;margin:0 auto 18px;padding:0 16px}
+.flabel{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.5rem;letter-spacing:3px;text-transform:uppercase;
+  color:var(--m1);margin-bottom:8px;
+}
+.ftabs{display:flex;flex-wrap:wrap;gap:5px}
+.ftab{
+  padding:4px 11px;border-radius:3px;
+  border:1px solid var(--b1);background:transparent;
+  color:var(--m1);
+  font-family:'JetBrains Mono',monospace;font-size:.5rem;
+  letter-spacing:.8px;text-transform:uppercase;
+  cursor:pointer;transition:all .15s;
+}
+.ftab:hover{border-color:var(--c1);color:var(--c1)}
+.ftab.on{background:var(--c1);color:var(--bg);border-color:var(--c1);font-weight:700}
+
+/* ── PROGRESS ── */
+.prog{max-width:840px;margin:0 auto 14px;padding:0 16px;display:flex;align-items:center;gap:10px}
+.pbar{flex:1;height:3px;background:var(--b1);border-radius:2px;overflow:hidden}
+.pfill{height:100%;background:linear-gradient(90deg,var(--c1),var(--c2));border-radius:2px;transition:width .4s}
+.ptxt{font-family:'JetBrains Mono',monospace;font-size:.54rem;color:var(--m1);white-space:nowrap}
+
+/* ── CARD ── */
+.wrap{max-width:840px;margin:0 auto;padding:0 16px}
+
+.qcard{
+  background:var(--s1);border:1px solid var(--b1);
+  border-radius:12px;overflow:hidden;
+  box-shadow:var(--sh);margin-bottom:10px;
+  animation:cin .38s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes cin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+.qhdr{
+  background:var(--s2);border-bottom:1px solid var(--b1);
+  padding:9px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.qnum{font-family:'JetBrains Mono',monospace;font-size:.52rem;letter-spacing:2px;text-transform:uppercase;color:var(--m1)}
+.qtags{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.qtag{
+  font-family:'JetBrains Mono',monospace;font-size:.48rem;
+  letter-spacing:1px;text-transform:uppercase;
+  padding:2px 8px;border-radius:2px;
+}
+.qtag.cat{background:var(--c1d);border:1px solid rgba(56,189,248,.25);color:var(--c1)}
+.qtag.les{background:var(--c2d);border:1px solid rgba(167,139,250,.25);color:var(--c2)}
+.qtag.yr{background:var(--s3);border:1px solid var(--b1);color:var(--m2)}
+
+.qbody{padding:20px 18px 16px}
+.qprompt{font-family:'JetBrains Mono',monospace;font-size:.52rem;letter-spacing:2px;text-transform:uppercase;color:var(--m1);margin-bottom:7px}
+.qf{
+  font-family:'Lora',serif;font-style:italic;
+  font-size:clamp(.96rem,3vw,1.28rem);line-height:1.5;
+  padding:13px 16px 13px 18px;
+  background:var(--bg);border-left:3px solid var(--c1);
+  border-radius:0 6px 6px 0;margin-bottom:16px;white-space:pre-line;color:var(--txt);
+}
+
+/* type */
+.trow{display:flex;gap:7px;margin-bottom:10px}
+.tin{
+  flex:1;padding:9px 12px;
+  font-family:'JetBrains Mono',monospace;font-size:.78rem;
+  background:var(--bg);color:var(--txt);
+  border:1px solid var(--b1);border-radius:4px;outline:none;transition:border-color .15s;
+}
+.tin:focus{border-color:var(--c1)}
+.tin.ok{border-color:var(--c3);background:var(--c3d)}
+.tin.bad{border-color:var(--red);background:var(--redd)}
+.tbtn{
+  padding:0 14px;background:linear-gradient(135deg,var(--c1),var(--c2));
+  color:var(--bg);border:none;border-radius:4px;
+  font-family:'Space Grotesk',sans-serif;font-size:.76rem;font-weight:700;
+  cursor:pointer;white-space:nowrap;transition:opacity .15s;
+}
+.tbtn:hover{opacity:.82} .tbtn:disabled{opacity:.3;cursor:default}
+
+.odiv{
+  text-align:center;margin:8px 0;
+  font-family:'JetBrains Mono',monospace;font-size:.5rem;
+  letter-spacing:3px;text-transform:uppercase;color:var(--m1);position:relative;
+}
+.odiv::before,.odiv::after{content:'';position:absolute;top:50%;width:44%;height:1px;background:var(--b1)}
+.odiv::before{left:0} .odiv::after{right:0}
+
+/* opts */
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+@media(max-width:480px){.opts{grid-template-columns:1fr}}
+
+.opt{
+  padding:11px 13px;border:1px solid var(--b1);border-radius:6px;
+  background:var(--s2);color:var(--txt);cursor:pointer;
+  font-family:'Lora',serif;font-style:italic;
+  font-size:clamp(.8rem,2.3vw,.98rem);line-height:1.4;
+  transition:all .15s;display:flex;align-items:flex-start;gap:9px;text-align:left;
+}
+.ok{
+  font-family:'JetBrains Mono',monospace;font-style:normal;
+  font-size:.52rem;font-weight:700;
+  min-width:18px;height:18px;border:1px solid var(--m1);border-radius:2px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;color:var(--m1);margin-top:2px;transition:all .15s;
+}
+.opt:hover:not(:disabled){border-color:var(--c2);background:var(--c2d);transform:translateY(-1px)}
+.opt:hover:not(:disabled) .ok{border-color:var(--c2);color:var(--c2)}
+.opt.good{border-color:var(--c3)!important;background:var(--c3d)!important;color:var(--c3)!important}
+.opt.good .ok{border-color:var(--c3);color:var(--c3)}
+.opt.fail{border-color:var(--red)!important;background:var(--redd)!important;color:var(--red)!important;animation:shk .32s}
+.opt.fail .ok{border-color:var(--red);color:var(--red)}
+.opt.dim{opacity:.2;cursor:default}
+.opt:disabled{cursor:default}
+
+@keyframes shk{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+/* explain */
+.expl{display:none;margin-top:13px}
+.expl.show{display:block;animation:cin .3s ease both}
+.ev{display:flex;align-items:center;gap:7px;padding:9px 13px;border-radius:4px;margin-bottom:9px;font-weight:600;font-size:.85rem}
+.ev.ok{background:var(--c3d);color:var(--c3);border:1px solid rgba(52,211,153,.3)}
+.ev.bad{background:var(--redd);color:var(--red);border:1px solid rgba(248,113,113,.3)}
+.ebox{background:rgba(251,191,36,.045);border:1px solid rgba(251,191,36,.18);border-radius:8px;padding:13px 15px}
+.ebox-head{font-family:'JetBrains Mono',monospace;font-size:.5rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:9px;display:flex;align-items:center;gap:5px}
+.ebox-why{font-size:.84rem;line-height:1.78;color:var(--m2);white-space:pre-line;margin-bottom:9px}
+.ebox-formula{
+  font-family:'JetBrains Mono',monospace;font-size:.74rem;line-height:1.65;
+  background:var(--bg);border:1px solid var(--b1);border-radius:4px;
+  padding:9px 13px;color:var(--c1);white-space:pre-line;
+}
+
+/* next */
+.nbtn{
+  display:none;width:100%;padding:13px;
+  background:linear-gradient(135deg,var(--c1),var(--c2));
+  color:var(--bg);border:none;border-radius:7px;
+  font-family:'Space Grotesk',sans-serif;font-size:.9rem;font-weight:700;
+  cursor:pointer;transition:all .18s;margin-bottom:10px;
+  box-shadow:0 4px 18px rgba(56,189,248,.2);
+}
+.nbtn:hover{opacity:.88;transform:translateY(-2px)}
+.nbtn.show{display:block;animation:cin .3s ease both}
+
+/* done */
+.done{display:none} .done.show{display:block;animation:cin .5s ease both}
+.dcard{
+  background:var(--s1);border:1px solid var(--b1);border-radius:14px;
+  box-shadow:var(--sh);padding:44px 24px;text-align:center;margin-bottom:12px;
+}
+.dm{font-size:4rem;line-height:1;margin-bottom:12px}
+.dt{
+  font-family:'Lora',serif;font-style:italic;font-size:2.2rem;font-weight:600;
+  margin-bottom:6px;
+  background:linear-gradient(135deg,var(--c1),var(--c2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.ds{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--m1);letter-spacing:2px;margin-bottom:20px}
+.dbw{height:6px;background:var(--b1);border-radius:3px;overflow:hidden;margin-bottom:26px}
+.dbf{height:100%;background:linear-gradient(90deg,var(--c3),var(--c1));border-radius:3px;transition:width .8s .2s}
+.dbtns{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.dbtn{
+  padding:10px 20px;border-radius:6px;border:1px solid var(--b1);
+  font-family:'Space Grotesk',sans-serif;font-size:.82rem;font-weight:700;
+  cursor:pointer;transition:all .15s;
+}
+.dbtn:hover{transform:translateY(-2px)}
+.dbtn.p{background:linear-gradient(135deg,var(--c1),var(--c2));color:var(--bg);border:none}
+.dbtn.s{background:transparent;color:var(--txt)}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav-in">
+    <div class="nav-brand">
+      <div class="nav-logo">⚛</div>
+      <div class="nav-title">Physique-Chimie 2BAC PC<small>Toutes les équations · Tous les chapitres</small></div>
+    </div>
+    <div class="nav-stats">
+      <div class="nstat nc">✓<span class="nv" id="sc">0</span></div>
+      <div class="nstat nw">✗<span class="nv" id="sw">0</span></div>
+      <div class="nstat np"><span class="nv" id="sp">—</span>%</div>
+    </div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-pill">⚡ Quiz Intégral · Examens Nationaux 2008–2025</div>
+  <h1>Toutes les Équations & Lois<br>Physique-Chimie 2BAC PC</h1>
+  <div class="hero-sub">Session normale + rattrapage · Maroc · Programme complet</div>
+  <div class="hero-counts">
+    <div class="hcount"><span id="totalQ">—</span>Questions</div>
+    <div class="hcount"><span id="totalC">12</span>Chapitres</div>
+    <div class="hcount"><span>100%</span>Programme</div>
+  </div>
+</div>
+
+<div class="fwrap">
+  <div class="flabel">Filtrer par chapitre :</div>
+  <div class="ftabs" id="ftabs"></div>
+</div>
+
+<div class="prog">
+  <div class="pbar"><div class="pfill" id="pf"></div></div>
+  <div class="ptxt" id="pt">—</div>
+</div>
+
+<div class="wrap">
+  <div class="qcard" id="qcard">
+    <div class="qhdr">
+      <span class="qnum" id="qnum">Q 1</span>
+      <div class="qtags">
+        <span class="qtag yr" id="qyr"></span>
+        <span class="qtag les" id="qles"></span>
+        <span class="qtag cat" id="qcat"></span>
+      </div>
+    </div>
+    <div class="qbody">
+      <div class="qprompt">Bonne loi / équation ?</div>
+      <div class="qf" id="qf"></div>
+      <div class="trow">
+        <input class="tin" id="ti" placeholder="Tape ta réponse (optionnel)…" autocomplete="off" spellcheck="false"/>
+        <button class="tbtn" id="tb" onclick="checkTyped()">Vérifier ↵</button>
+      </div>
+      <div class="odiv">ou</div>
+      <div class="opts" id="opts"></div>
+      <div class="expl" id="expl">
+        <div class="ev" id="ev"></div>
+        <div class="ebox">
+          <div class="ebox-head">⚡ Explication</div>
+          <div class="ebox-why" id="ew"></div>
+          <div class="ebox-formula" id="ef"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="nbtn" id="nb" onclick="nextQ()">Question suivante →</button>
+  <div class="done" id="done">
+    <div class="dcard">
+      <div class="dm" id="dm"></div>
+      <div class="dt" id="dt"></div>
+      <div class="ds" id="ds"></div>
+      <div class="dbw"><div class="dbf" id="dbf"></div></div>
+      <div class="dbtns">
+        <button class="dbtn p" onclick="restart()">🔁 Recommencer</button>
+        <button class="dbtn s" onclick="reviewWrong()">Revoir les erreurs</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════
+// BANQUE INTÉGRALE — Physique-Chimie 2BAC PC — TOUTES les équations
+// ═══════════════════════════════════════════════════════════════════
+const BANK=[
+
+// ══════════════════════════════════════════════════════════
+// I. ONDES MÉCANIQUES PROGRESSIVES
+// ══════════════════════════════════════════════════════════
+{cat:"Ondes",les:"Ondes mécaniques progressives",yr:"2008–2025",
+f:"Relation fondamentale entre célérité v, longueur d'onde λ et période T :",
+ans:"v = λ/T = λ·f",
+wrong:["v = T/λ","v = λ²/T","v = f/λ"],
+why:"La célérité est la distance parcourue par la perturbation par unité de temps. En une période T, elle avance d'une longueur d'onde λ. D'où v = λ/T. Comme f = 1/T, on obtient aussi v = λ·f. Relation indispensable dans TOUS les exercices d'ondes.",
+formula:"v = λ·f = λ/T\n[v] = m/s ; [λ] = m ; [f] = Hz ; [T] = s"},
+
+{cat:"Ondes",les:"Ondes mécaniques progressives",yr:"2008–2025",
+f:"Retard temporel τ entre deux points M et N\nséparés de la distance d :",
+ans:"τ = MN/v = d/v",
+wrong:["τ = v/d","τ = d·f","τ = v·d"],
+why:"L'onde se propage à vitesse finie v. Pour parcourir MN = d, il faut le temps τ = d/v. On dit que N reçoit la perturbation avec un retard τ. Graphiquement sur oscilloscope, ce retard se lit comme le décalage horizontal entre les deux signaux.",
+formula:"τ = d/v\nyₙ(t) = yₘ(t − τ)  (N est en retard sur M)"},
+
+{cat:"Ondes",les:"Ondes mécaniques progressives",yr:"2008–2025",
+f:"Déphasage φ entre deux points distants de d :",
+ans:"φ = 2π·d/λ = 2π·τ/T  (en radians)",
+wrong:["φ = d/λ","φ = 2πfτ² ","φ = λ/d"],
+why:"Le déphasage φ mesure le retard de phase en radians. Un cycle complet = 2π rad = λ en distance. φ = 2πd/λ. En phase : d = kλ (φ=2kπ). En opposition de phase : d = (2k+1)λ/2 (φ=(2k+1)π).",
+formula:"φ = 2πd/λ = 2πτ/T\nEn phase : d = nλ\nOpp. phase : d = (2n+1)λ/2"},
+
+{cat:"Ondes",les:"Ondes mécaniques progressives",yr:"2008–2025",
+f:"Équation horaire de la vibration d'une source S\net du point M (distance SM = d) :",
+ans:"yₘ(t) = A·cos(2πt/T − 2πd/λ)",
+wrong:["yₘ(t) = A·cos(2πt/T + 2πd/λ)","yₘ(t) = A·cos(2πd/λ)","yₘ(t) = A·sin(2πd/λ)"],
+why:"Si la source S vibre comme yₛ(t) = A·cos(2πt/T), le point M situé à la distance d reçoit le signal avec le retard τ=d/v : yₘ(t) = yₛ(t−τ) = A·cos(2π(t−d/v)/T) = A·cos(2πt/T − 2πd/λ). Le signe MOINS correspond au retard (M est en retard sur S).",
+formula:"yₘ(t) = A·cos(2πt/T − φ)  avec φ = 2πd/λ\nou  yₘ(t) = A·cos(ωt − 2πd/λ)  avec ω = 2π/T"},
+
+{cat:"Ondes",les:"Ondes mécaniques progressives",yr:"2009,2011,2013,2016,2018,2020,2022,2024",
+f:"Condition de diffraction notable\npour une fente de largeur a :",
+ans:"Diffraction notable si λ/a ~ 1  (λ est du même ordre que a)",
+wrong:["λ << a (toujours)","λ = a/2π","a >> λ  (a très grand)"],
+why:"La diffraction (déviation d'une onde après une ouverture) est observable quand la longueur d'onde λ est comparable à la taille de l'ouverture a. Si λ << a : pas de diffraction notable (propagation en ligne droite). Si λ ≥ a : forte diffraction. Largeur de la tache centrale de diffraction : L = 2Dλ/a.",
+formula:"Diffraction notable : λ/a ~ 1\nLargeur tache centrale : L = 2Dλ/a\nÉcart angulaire : θ = λ/a  [rad]"},
+
+{cat:"Ondes",les:"Ondes lumineuses — interférences",yr:"2009,2012,2014,2016,2018,2020,2023,2025",
+f:"Interfrange i dans les fentes de Young\n(fentes séparées de a, écran à distance D) :",
+ans:"i = λD/a  (distance entre deux franges brillantes consécutives)",
+wrong:["i = aD/λ","i = λ·a/D","i = D/(aλ)"],
+why:"Dans les fentes de Young, deux sources cohérentes S₁ et S₂ séparées de a créent des interférences sur un écran à distance D. La différence de marche est δ = a·x/D. Frange brillante si δ = kλ → x = kλD/a. L'interfrange (distance entre deux franges brillantes successives) est i = λD/a. Très fréquent dans les examens nationaux PC.",
+formula:"i = λD/a  (interfrange)\nFringe brillante : x_k = k·λD/a\nDifférence de marche : δ = a·x/D"},
+
+{cat:"Ondes",les:"Ondes lumineuses — interférences",yr:"2008–2025",
+f:"Condition de frange brillante (interférences constructives)\nen fonction de la différence de marche δ :",
+ans:"δ = k·λ  (k entier : 0, ±1, ±2…)",
+wrong:["δ = (2k+1)λ/2","δ = kλ/2","δ = kλ²"],
+why:"Deux ondes cohérentes interfèrent de façon constructive (frange brillante) quand leur différence de chemin optique est un multiple entier de la longueur d'onde : δ = kλ. Elles interfèrent de façon destructive (frange sombre) quand δ = (2k+1)λ/2. Cas k=0 : frange centrale brillante (δ=0).",
+formula:"Brillante : δ = kλ  (k ∈ ℤ)\nSombre : δ = (2k+1)λ/2\nδ = n₁l₁ − n₂l₂  (différence de chemin optique)"},
+
+{cat:"Ondes",les:"Ondes lumineuses — propagation",yr:"2008–2025",
+f:"Relation entre indice n d'un milieu,\ncélérité c dans le vide et v dans le milieu :",
+ans:"n = c/v  →  v = c/n  (avec c ≈ 3×10⁸ m/s)",
+wrong:["n = v/c","v = n·c","n = c·v"],
+why:"L'indice de réfraction n mesure comment le milieu ralentit la lumière. c = 3×10⁸ m/s (vide), v = vitesse dans le milieu. n ≥ 1 toujours (la lumière est plus lente dans les milieux matériels). La longueur d'onde dans le milieu est λₙ = λ₀/n (la fréquence reste constante : f = c/λ₀ = v/λₙ).",
+formula:"n = c/v  →  v = c/n\nn ≥ 1 ; n_vide = 1 ; n_air ≈ 1\nλ_milieu = λ₀/n"},
+
+{cat:"Ondes",les:"Ondes lumineuses — propagation",yr:"2008–2025",
+f:"Loi de Snell-Descartes (réfraction) :",
+ans:"n₁·sin(i₁) = n₂·sin(i₂)",
+wrong:["n₁·i₁ = n₂·i₂","sin(i₁)/sin(i₂) = n₂","n₁/n₂ = sin(i₂)/sin(i₁)"],
+why:"Lorsqu'une onde passe d'un milieu d'indice n₁ à un milieu d'indice n₂, l'angle de réfraction i₂ est lié à l'angle d'incidence i₁ par n₁sin(i₁) = n₂sin(i₂). Si n₂ > n₁ (milieu plus dense), le rayon se rapproche de la normale (i₂ < i₁). La réflexion totale se produit si i₁ > i_c avec sin(i_c) = n₂/n₁.",
+formula:"n₁·sin i₁ = n₂·sin i₂  (loi de Snell-Descartes)\nRéflexion totale : i₁ > i_c  avec  sin i_c = n₂/n₁  (n₁>n₂)"},
+
+// ══════════════════════════════════════════════════════════
+// II. RADIOACTIVITÉ & NOYAUX
+// ══════════════════════════════════════════════════════════
+{cat:"Radioactivité",les:"Décroissance radioactive",yr:"2008–2025",
+f:"Loi de décroissance radioactive :",
+ans:"N(t) = N₀·e^(−λt)  avec λ = ln2/t½",
+wrong:["N(t) = N₀·e^(+λt)","N(t) = N₀/(1+λt)","N(t) = N₀·λt"],
+why:"La désintégration est un processus aléatoire et spontané : dN/dt = −λN. La solution de cette équation différentielle est une exponentielle décroissante. N₀ = nombre initial, λ = constante radioactive (s⁻¹), t½ = demi-vie. Cette loi s'applique aussi à l'activité A(t) = A₀e^(−λt) et à la masse m(t) = m₀e^(−λt).",
+formula:"N(t) = N₀·e^(−λt)\nA(t) = A₀·e^(−λt)\nm(t) = m₀·e^(−λt)\nλ = ln2/t½"},
+
+{cat:"Radioactivité",les:"Décroissance radioactive",yr:"2008–2025",
+f:"Relation entre constante radioactive λ et demi-vie t½ :",
+ans:"λ = ln2/t½ ≈ 0.6931/t½",
+wrong:["λ = t½/ln2","λ = 1/t½","λ = 2/t½"],
+why:"À t = t½ : N(t½) = N₀/2. On substitue : N₀/2 = N₀·e^(−λt½) → 1/2 = e^(−λt½) → ln(1/2) = −λt½ → λt½ = ln2. D'où λ = ln2/t½. La demi-vie t½ est toujours donnée dans l'énoncé de l'examen ; on calcule λ pour utiliser la loi de décroissance.",
+formula:"λ = ln2/t½ = 0.6931/t½\nt½ = ln2/λ\nN(t½) = N₀/2 ; A(t½) = A₀/2"},
+
+{cat:"Radioactivité",les:"Décroissance radioactive",yr:"2008–2025",
+f:"Activité radioactive A d'un échantillon :",
+ans:"A = λ·N  [Becquerel = désintégrations/s]",
+wrong:["A = N·t½","A = λ/N","A = N/(λ·t)"],
+why:"L'activité est le nombre de désintégrations par seconde : A = |dN/dt| = λN. Elle s'exprime en Becquerel (Bq). A₀ = λN₀ est l'activité initiale. A et N décroissent avec la même loi exponentielle. Dans les examens, on demande souvent d'exprimer le nombre de noyaux N à partir de la masse m : N = (m/M)·Nₐ (Nₐ = 6.02×10²³).",
+formula:"A = λ·N  [Bq = s⁻¹]\nA₀ = λ·N₀\nN = (m/M)·Nₐ  (Nₐ = 6.02×10²³ mol⁻¹)"},
+
+{cat:"Radioactivité",les:"Noyaux — masse et énergie",yr:"2008–2025",
+f:"Relation d'Einstein masse-énergie :",
+ans:"E = Δm·c²  avec c = 3×10⁸ m/s",
+wrong:["E = Δm·c","E = Δm/(c²)","E = m·c"],
+why:"Dans une réaction nucléaire, le défaut de masse Δm = m_réactifs − m_produits (toujours positif pour une réaction libérant de l'énergie) se convertit en énergie E = Δmc². En pratique : Δm en u.m.a. → E = Δm × 931.5 MeV. Cette relation est utilisée pour calculer l'énergie libérée par une désintégration ou une réaction de fission/fusion.",
+formula:"E = Δm·c²\n1 u.m.a. = 1.66×10⁻²⁷ kg\n1 u.m.a.·c² = 931.5 MeV\nc = 3×10⁸ m/s"},
+
+{cat:"Radioactivité",les:"Noyaux — masse et énergie",yr:"2008–2025",
+f:"Énergie de liaison E_ℓ d'un noyau ᴬ_ᴢX :",
+ans:"E_ℓ = [Z·mₚ + (A−Z)·mₙ − m_noyau]·c²",
+wrong:["E_ℓ = m_noyau·c²","E_ℓ = [mₚ + mₙ − m_noyau]·c²","E_ℓ = (A−Z)·mₙ·c²"],
+why:"L'énergie de liaison est l'énergie nécessaire pour séparer complètement tous les nucléons du noyau. Le défaut de masse du noyau est Δm = Z·mₚ + (A−Z)·mₙ − M(noyau). Alors E_ℓ = Δm·c². L'énergie de liaison par nucléon E_ℓ/A mesure la stabilité du noyau (maximum vers A=56, le fer).",
+formula:"Δm = Z·mₚ + (A−Z)·mₙ − M_noyau\nE_ℓ = Δm·c²\nE_ℓ/A = stabilité (max ≈ 8.7 MeV/nucléon pour Fe)"},
+
+{cat:"Radioactivité",les:"Équations nucléaires",yr:"2008–2025",
+f:"Lois de conservation dans les réactions nucléaires :",
+ans:"Conservation du nombre de masse A\nET conservation du numéro atomique Z",
+wrong:["Conservation de A seulement","Conservation de Z seulement","Conservation de la masse uniquement"],
+why:"Dans toute réaction nucléaire, deux lois sont conservées : (1) Loi de conservation du nombre de masse A (nucléons) : ΣA_réactifs = ΣA_produits. (2) Loi de conservation du numéro atomique Z (charge) : ΣZ_réactifs = ΣZ_produits. Ces deux lois permettent d'identifier les noyaux fils dans les désintégrations α, β⁻, β⁺ et la capture électronique.",
+formula:"ΣA = constante  (nucléons)\nΣZ = constante  (charge / protons)\nDésint. α : A−4, Z−2\nDésint. β⁻ : A, Z+1\nDésint. β⁺ : A, Z−1"},
+
+// ══════════════════════════════════════════════════════════
+// III. ÉLECTRICITÉ — DIPÔLE RC
+// ══════════════════════════════════════════════════════════
+{cat:"Électricité",les:"Dipôle RC",yr:"2008–2025",
+f:"Relation courant-tension pour un condensateur\nde capacité C :",
+ans:"i = C·(du_C/dt)  ou  u_C = q/C",
+wrong:["i = u_C/C","u_C = C·i","i = C·u_C"],
+why:"Le condensateur est un composant qui stocke des charges. La charge q et la tension sont liées par q = C·u_C. En dérivant : i = dq/dt = C·du_C/dt. Cette relation est fondamentale : un condensateur laisse passer les variations de tension (AC) mais bloque le courant continu en régime permanent (i→0). C'est la base de toute l'étude des circuits RC.",
+formula:"q = C·u_C\ni = C·du_C/dt\nÉtat permanent : i = 0 (condensateur chargé)"},
+
+{cat:"Électricité",les:"Dipôle RC",yr:"2008–2025",
+f:"Charge d'un condensateur dans un circuit RC série\n(source E, résistance R) : u_C(t) = ?",
+ans:"u_C(t) = E·(1 − e^(−t/τ))  avec τ = RC",
+wrong:["u_C(t) = E·e^(−t/τ)","u_C(t) = E·(1 + e^(−t/τ))","u_C(t) = (E/R)·(1−e^(−t/τ))"],
+why:"Loi des mailles : E = u_R + u_C = Ri + u_C = RC·du_C/dt + u_C. Équation différentielle : τ·du_C/dt + u_C = E avec τ = RC. Solution avec u_C(0)=0 : u_C(t) = E(1−e^(−t/τ)). Le condensateur se charge asymptotiquement vers E. À t=τ : u_C ≈ 0.63E. À t=5τ : u_C ≈ 0.993E (état permanent atteint).",
+formula:"CHARGE : u_C(t) = E(1−e^(−t/τ))  avec τ=RC\ni(t) = (E/R)·e^(−t/τ)\nu_R(t) = E·e^(−t/τ)"},
+
+{cat:"Électricité",les:"Dipôle RC",yr:"2008–2025",
+f:"Décharge d'un condensateur (chargé à U₀)\ndans une résistance R : u_C(t) = ?",
+ans:"u_C(t) = U₀·e^(−t/τ)  avec τ = RC",
+wrong:["u_C(t) = U₀·(1−e^(−t/τ))","u_C(t) = U₀/e^t","u_C(t) = U₀·e^(−t/RC²)"],
+why:"Lors de la décharge, la source E est déconnectée. Loi des mailles : u_C + Ri = 0 → u_C + RC·du_C/dt = 0. Solution avec u_C(0)=U₀ : u_C(t) = U₀·e^(−t/RC). Le condensateur se décharge exponentiellement. Le courant i(t) = −(U₀/R)·e^(−t/RC) (sens opposé à la charge). L'énergie initiale ½CU₀² est dissipée dans R.",
+formula:"DÉCHARGE : u_C(t) = U₀·e^(−t/τ)  avec τ=RC\ni(t) = −(U₀/R)·e^(−t/τ)\nÉnergie dissipée dans R = ½CU₀²"},
+
+{cat:"Électricité",les:"Dipôle RC",yr:"2008–2025",
+f:"Constante de temps τ d'un circuit RC :\ndéfinition et lecture graphique ?",
+ans:"τ = R·C  [secondes]\nGraphiquement : abscisse du point (τ ; 0.63E) sur la courbe de charge",
+wrong:["τ = R/C","τ = C/R","τ = 1/(RC)"],
+why:"τ = RC est la constante de temps. [R]×[C] = Ω×F = (V/A)×(C/V) = s ✓. À t=τ : u_C = E(1−1/e) ≈ 0.63E. La tangente à l'origine (t=0) coupe l'asymptote E en t=τ. Après 5τ : régime permanent. τ grand → charge lente. τ petit → charge rapide. Dans les examens : on lit τ sur le graphe, puis on calcule R ou C.",
+formula:"τ = RC  [s]\nÀ t=τ : u_C ≈ 0.63E (charge) ou 0.37U₀ (décharge)\nTangente origine : coupe asymptote à t=τ"},
+
+{cat:"Électricité",les:"Dipôle RC",yr:"2008–2025",
+f:"Énergie stockée dans un condensateur\nde capacité C chargé à U :",
+ans:"E_C = ½·C·U²",
+wrong:["E_C = C·U²","E_C = ½·C·U","E_C = C²·U"],
+why:"L'énergie électrostatique stockée dans le condensateur est E_C = ½CU². Elle est dérivée de l'intégration du travail pour apporter les charges : W = ∫₀ᵠ u·dq = ∫₀ᵁ Cu·du = CU²/2. Bilan énergétique de la charge : énergie fournie par la source = E·(CE) = CE² = E_condensateur(½CE²) + E_joule(½CE²).",
+formula:"E_C = ½·C·U²  [Joules]\nBilan charge : CE² = ½CE² + ½CE²\n(source = condensateur + chaleur dans R)"},
+
+// ══════════════════════════════════════════════════════════
+// IV. DIPÔLE RL
+// ══════════════════════════════════════════════════════════
+{cat:"Électricité",les:"Dipôle RL",yr:"2008–2025",
+f:"Relation courant-tension pour une bobine\nd'inductance L et de résistance interne r :",
+ans:"u_L = L·(di/dt) + r·i",
+wrong:["u_L = L·i","u_L = L·di/dt","u_L = r·di/dt + L·i"],
+why:"La tension aux bornes d'une bobine est la somme de la tension due à l'inductance (L·di/dt : elle s'oppose aux variations de courant, c'est la force contre-électromotrice) et de la tension due à la résistance interne (r·i : chute ohmique). Pour une bobine idéale (r=0) : u_L = L·di/dt. L'énergie stockée dans le champ magnétique est E_L = ½Li².",
+formula:"Bobine réelle : u_L = L·di/dt + r·i\nBobine idéale (r=0) : u_L = L·di/dt\nÉnergie magnétique : E_L = ½·L·i²"},
+
+{cat:"Électricité",les:"Dipôle RL",yr:"2008–2025",
+f:"Établissement du courant dans un circuit RL\n(source E, résistance R, bobine L,r) : i(t) = ?",
+ans:"i(t) = (E/(R+r))·(1 − e^(−t/τ))  avec τ = L/(R+r)",
+wrong:["i(t) = (E/R)·e^(−t/τ)","i(t) = (E/L)·(1−e^(−t/τ))","i(t) = (E/R)·(1−e^(−t/τ))  avec τ=L/R"],
+why:"Loi des mailles : E = u_R + u_r + u_L = Ri + ri + L·di/dt = (R+r)i + L·di/dt. Équation différentielle : τ·di/dt + i = E/(R+r). Solution avec i(0)=0 : i(t) = (E/(R+r))(1−e^(−t/τ)). Si la bobine est idéale (r=0) : i(t) = (E/R)(1−e^(−t/τ)) avec τ=L/R. Le courant s'établit progressivement (la bobine s'oppose aux variations).",
+formula:"Établissement : i(t) = I_∞(1−e^(−t/τ))\nI_∞ = E/(R+r)  (courant permanent)\nτ = L/(R+r)  ou  L/R (si r=0)"},
+
+{cat:"Électricité",les:"Dipôle RL",yr:"2008–2025",
+f:"Constante de temps τ d'un circuit RL :",
+ans:"τ = L/(R+r)  [secondes]",
+wrong:["τ = (R+r)/L","τ = L·R","τ = L·r"],
+why:"τ = L/(R+r) : plus L est grande (inductance forte = forte inertie magnétique), plus τ est grand (le courant s'établit lentement). Plus la résistance totale (R+r) est grande, plus τ est petit. [L]/[R] = H/Ω = (V·s/A)/(V/A) = s ✓. Graphiquement, τ est l'abscisse du point d'intersection de la tangente à l'origine avec l'asymptote horizontale I_∞.",
+formula:"τ = L/(R+r)\nÀ t=τ : i ≈ 63% de I_∞\nI_∞ = E/(R+r)  (état permanent)"},
+
+{cat:"Électricité",les:"Dipôle RL",yr:"2008–2025",
+f:"Rupture du courant dans un circuit RL\n(commutation, i(0)=I₀) :",
+ans:"i(t) = I₀·e^(−t/τ)  avec τ = L/(R+r)",
+wrong:["i(t) = I₀·(1−e^(−t/τ))","i(t) = I₀/e^(t/L)","i(t) = I₀·e^(t/τ)"],
+why:"À la rupture du circuit, la source E est déconnectée. La bobine libère l'énergie ½LI₀² qu'elle avait stockée, en maintenant le courant dans le sens initial. La loi des mailles donne (R+r)i + L·di/dt = 0. Solution : i(t) = I₀·e^(−t/τ). L'énergie ½LI₀² est dissipée dans les résistances R et r. Des surtensions dangereuses peuvent apparaître.",
+formula:"Rupture : i(t) = I₀·e^(−t/τ)\nÉnergie libérée = ½LI₀² (dissipée dans R+r)\nSurtension : u_L = −L·di/dt peut être très grande"},
+
+// ══════════════════════════════════════════════════════════
+// V. OSCILLATIONS LIBRES — CIRCUIT RLC
+// ══════════════════════════════════════════════════════════
+{cat:"Électricité",les:"Oscillations RLC libres",yr:"2008–2025",
+f:"Équation différentielle des oscillations libres\ndans un circuit LC idéal :",
+ans:"d²u_C/dt² + ω₀²·u_C = 0  avec ω₀ = 1/√(LC)",
+wrong:["d²u_C/dt² − ω₀²·u_C = 0","L·C·u_C' + u_C = 0","d²u_C/dt² + LC·u_C = 0"],
+why:"Dans un circuit LC (sans résistance), la loi des mailles donne : u_C + u_L = 0 → u_C + L·di/dt = 0. Comme i = C·du_C/dt, on obtient : u_C + LC·d²u_C/dt² = 0 → d²u_C/dt² + (1/LC)·u_C = 0. C'est l'équation des oscillations harmoniques avec ω₀² = 1/LC. Analogue mécanique : l'oscillateur masse-ressort avec ω₀ = √(k/m).",
+formula:"LC·d²u_C/dt² + u_C = 0\n↔ d²u_C/dt² + ω₀²u_C = 0\nω₀ = 1/√(LC)  ;  T₀ = 2π√(LC)"},
+
+{cat:"Électricité",les:"Oscillations RLC libres",yr:"2008–2025",
+f:"Solution de l'équation LC (oscillations libres) :",
+ans:"u_C(t) = U_m·cos(ω₀t + φ)\navec ω₀ = 1/√(LC), U_m et φ déterminés par C.I.",
+wrong:["u_C(t) = U_m·e^(−ω₀t)","u_C(t) = U_m·sin(ω₀t)","u_C(t) = U_m·cosh(ω₀t)"],
+why:"L'équation d²u_C/dt² + ω₀²u_C = 0 est celle d'un oscillateur harmonique. Sa solution générale est u_C(t) = U_m·cos(ω₀t + φ). Les constantes U_m (amplitude) et φ (phase initiale) sont déterminées par les conditions initiales : u_C(0) et i(0) = C·(du_C/dt)(0). Exemple : si u_C(0) = U₀ et i(0)=0, alors u_C(t) = U₀·cos(ω₀t).",
+formula:"u_C(t) = U_m·cos(ω₀t + φ)\ni(t) = −C·U_m·ω₀·sin(ω₀t + φ)\nω₀ = 1/√(LC)  ;  T₀ = 2π/ω₀ = 2π√(LC)"},
+
+{cat:"Électricité",les:"Oscillations RLC libres",yr:"2008–2025",
+f:"Conservation de l'énergie dans un circuit LC idéal :",
+ans:"E_totale = ½C·u_C² + ½L·i² = ½C·U_m² = cte",
+wrong:["E = ½Cu_C²","E = ½Li²","E = Cu_C·Li"],
+why:"Dans un circuit LC sans résistance, l'énergie oscille entre le condensateur (½Cu_C²) et la bobine (½Li²). Leur somme reste constante (pas de dissipation). Aux extrémités : toute l'énergie est dans C (i=0, |u_C|=U_m). À l'équilibre : toute l'énergie est dans L (u_C=0, |i|=I_m). I_m = U_m·√(C/L) = U_m·C·ω₀.",
+formula:"E = ½Cu_C² + ½Li² = cte = ½CU_m²\nI_m = U_m·√(C/L) = ω₀·C·U_m\nAnalogue : Ec + Ep = cte (oscillateur mécanique)"},
+
+{cat:"Électricité",les:"Oscillations RLC libres",yr:"2008–2025",
+f:"Équation différentielle d'un circuit RLC série :",
+ans:"L·d²q/dt² + R·dq/dt + q/C = 0\navec amortissement τ = 2L/R",
+wrong:["L·d²q/dt² + q/C = 0","R·dq/dt + q/C = 0","L·d²q/dt² − R·dq/dt + q/C = 0"],
+why:"La loi des mailles dans un circuit RLC série : u_R + u_L + u_C = 0 → Ri + L·di/dt + q/C = 0. Comme i=dq/dt : L·q'' + R·q' + q/C = 0. La résistance R est responsable de l'amortissement. Les oscillations s'atténuent exponentiellement avec la constante de temps τ = 2L/R. Condition d'oscillations : R < 2√(L/C) (régime pseudo-périodique).",
+formula:"L·q'' + R·q' + q/C = 0\nAmortissement : τ = 2L/R\nPseudo-période : T < T₀ (R cause raccourcissement)\nOscillations si : R < 2√(L/C)"},
+
+// ══════════════════════════════════════════════════════════
+// VI. CIRCUIT RLC EN RÉGIME SINUSOÏDAL FORCÉ
+// ══════════════════════════════════════════════════════════
+{cat:"Électricité",les:"RLC régime sinusoïdal",yr:"2008–2025",
+f:"Impédance Z d'un circuit RLC série\nen régime sinusoïdal (fréquence f, pulsation ω = 2πf) :",
+ans:"Z = √(R² + (L·ω − 1/(C·ω))²)  [Ohms]",
+wrong:["Z = R + Lω + 1/Cω","Z = √(R² + L²ω²)","Z = R·Lω/(Cω)"],
+why:"En régime sinusoïdal forcé, chaque composant a une impédance : résistance ZR=R, bobine ZL=Lω (réactance inductive), condensateur ZC=1/(Cω) (réactance capacitive). Pour un circuit série : Z = √(R²+(ZL−ZC)²). La relation courant-tension : U_eff = Z·I_eff. Résonance quand ZL = ZC → Z = R (minimum), I = U/R (maximum).",
+formula:"Z = √(R² + (Lω − 1/Cω)²)  [Ω]\nU_eff = Z·I_eff\nRésonance : Lω = 1/Cω ↔ ω = ω₀ = 1/√(LC)"},
+
+{cat:"Électricité",les:"RLC régime sinusoïdal",yr:"2008–2025",
+f:"Déphasage φ entre la tension u et l'intensité i\ndans un circuit RLC série :",
+ans:"tan(φ) = (Lω − 1/(Cω)) / R\nφ = déphasage de u par rapport à i",
+wrong:["tan(φ) = R/(Lω−1/Cω)","φ = arccos(R/Z)","tan(φ) = Z/R"],
+why:"Le déphasage φ est défini par cos(φ) = R/Z et tan(φ) = (Lω−1/Cω)/R. Si φ > 0 : u est en avance sur i (circuit inductif, ZL > ZC). Si φ < 0 : u est en retard sur i (circuit capacitif, ZC > ZL). Si φ = 0 : résonance. La puissance active : P = U_eff·I_eff·cos(φ) (facteur de puissance cos(φ)).",
+formula:"tan φ = (Lω − 1/Cω)/R\ncos φ = R/Z  (facteur de puissance)\nP = U_eff·I_eff·cos φ  [Watts]"},
+
+{cat:"Électricité",les:"RLC régime sinusoïdal",yr:"2008–2025",
+f:"Condition de résonance en courant\ndans un circuit RLC série :",
+ans:"ω = ω₀ = 1/√(LC)  →  Z_min = R  →  I_max = U/R",
+wrong:["ω = R/L","ω = 1/RC","Z = 0 à la résonance"],
+why:"À la résonance (ω = ω₀) : ZL = ZC, les réactances se compensent. L'impédance est minimale et égale à R. Le courant est maximal : I_max = U/R. La tension aux bornes de L et de C peut dépasser la tension source (surtension). Facteur de qualité Q = Lω₀/R = 1/(RCω₀) = (1/R)√(L/C) mesure l'acuité de la résonance.",
+formula:"Résonance : ω₀ = 1/√(LC)\nI_max = U/R  (Z = R)\nQ = (1/R)√(L/C)  (facteur de qualité)"},
+
+// ══════════════════════════════════════════════════════════
+// VII. MÉCANIQUE — LOIS DE NEWTON
+// ══════════════════════════════════════════════════════════
+{cat:"Mécanique",les:"Lois de Newton",yr:"2008–2025",
+f:"1ère loi de Newton (principe d'inertie) :",
+ans:"Tout corps persiste dans son état de repos ou de MRU\nsi ΣF⃗ = 0⃗",
+wrong:["Tout corps accélère si ΣF⃗ = 0⃗","Le mouvement s'arrête sans force","La vitesse est proportionnelle à la force"],
+why:"Premier principe : si la somme vectorielle des forces appliquées à un système est nulle, le centre de masse du système est soit au repos, soit en mouvement rectiligne uniforme (MRU). Réciproquement, si le centre de masse est en MRU, alors ΣF⃗ = 0⃗. Le système est dit en équilibre mécanique.",
+formula:"ΣF⃗ = 0⃗  ↔  a⃗ = 0⃗  (MRU ou repos)\nExemples : glissière sans frottement, fil à plomb"},
+
+{cat:"Mécanique",les:"Lois de Newton",yr:"2008–2025",
+f:"2ème loi de Newton — Principe Fondamental de la Dynamique (PFD) :",
+ans:"ΣF⃗_ext = m·a⃗  (en référentiel galiléen)",
+wrong:["ΣF⃗ = m·v⃗","a⃗ = m·ΣF⃗","ΣF⃗ = m·v²/r"],
+why:"Le PFD est le principe central de la mécanique classique. La somme des forces extérieures appliquées à un système est égale au produit de sa masse par son accélération. Il doit être appliqué dans un référentiel galiléen (inertiel). Méthode : (1) Bilan des forces. (2) Choix du référentiel et axe. (3) Projection du PFD → équation différentielle du mouvement.",
+formula:"ΣF⃗ = m·a⃗  [N = kg·m/s²]\nProjection sur x : Σfₓ = m·aₓ\nProjection sur y : Σfᵧ = m·aᵧ"},
+
+{cat:"Mécanique",les:"Lois de Newton",yr:"2008–2025",
+f:"3ème loi de Newton (principe des actions réciproques) :",
+ans:"F⃗_A→B = −F⃗_B→A  (forces opposées, même droite, même norme)",
+wrong:["F⃗_A→B = F⃗_B→A","F⃗_A→B > F⃗_B→A","F⃗_A→B = 2·F⃗_B→A"],
+why:"Troisième principe : si A exerce une force sur B, alors B exerce sur A une force égale, opposée et colinéaire. Ces deux forces forment une 'paire d'action-réaction'. Elles ne s'annulent pas car elles s'exercent sur des corps DIFFÉRENTS. Application : poids du livre sur table (vers le bas) = réaction de la table sur le livre (vers le haut).",
+formula:"F⃗_A→B = −F⃗_B→A\nMême droite d'action, même norme, sens opposés\nExercées sur des corps DIFFÉRENTS (ne s'annulent pas)"},
+
+{cat:"Mécanique",les:"Lois de Newton",yr:"2008–2025",
+f:"Poids P⃗ d'un corps de masse m :",
+ans:"P⃗ = m·g⃗  (dirigé verticalement vers le bas)\navec g ≈ 9.8 m/s² ou 10 m/s²",
+wrong:["P⃗ = m/g⃗","P⃗ = m·g² ","P⃗ = m·g·sin(θ)"],
+why:"Le poids est la force gravitationnelle exercée par la Terre sur le corps. P = mg avec g = 9.8 N/kg (ou 10 pour simplifier). Attention : masse m [kg] ≠ poids P [N]. Sur la Lune : g_lune ≈ 1.6 m/s², donc même masse mais poids différent. Dans les examens, P est toujours la première force dans le bilan des forces.",
+formula:"P⃗ = m·g⃗  [N]\ng ≈ 9.8 m/s² (ou 10 m/s² selon l'énoncé)\nP⃗ : vertical, vers le bas, appliqué au centre de masse"},
+
+{cat:"Mécanique",les:"Lois de Newton",yr:"2008–2025",
+f:"Équations horaires du mouvement d'un projectile\n(lancement horizontal v₀, hauteur initiale h) :",
+ans:"x(t) = v₀·t  ;  y(t) = h − ½·g·t²\nvₓ = v₀ (cst)  ;  vᵧ = −g·t",
+wrong:["x = v₀t + ½gt²  ;  y = h","x = v₀t  ;  y = h+½gt²","x = ½v₀t²  ;  y = h"],
+why:"Projectile lancé horizontalement : (1) Axe x (horizontal) : aucune force → vₓ = v₀ = cte → x = v₀t. (2) Axe y (vertical, ↑ positif) : seul le poids → aᵧ = −g → vᵧ = −gt → y = h−½gt². Équation de la trajectoire : y = h − gx²/(2v₀²) (parabole). Durée de vol : t_sol = √(2h/g). Portée : x_sol = v₀·√(2h/g).",
+formula:"x(t) = v₀t  ;  vₓ = v₀\ny(t) = h − ½gt²  ;  vᵧ = −gt\nTrajectoire : y = h − gx²/(2v₀²)"},
+
+{cat:"Mécanique",les:"Lois de Newton",yr:"2008–2025",
+f:"Force de frottement fluide (visqueux) f⃗ :",
+ans:"f⃗ = −h·v⃗  (h = coefficient de frottement fluide)\nf s'oppose au mouvement",
+wrong:["f⃗ = h·v⃗","f⃗ = h·v²","f⃗ = h/v⃗"],
+why:"La force de frottement fluide (air, liquide) est proportionnelle à la vitesse et de sens opposé : f = −hv. Le PFD avec frottement fluide donne : m·dv/dt = Σ(autres forces) − hv. Exemple : chute verticale avec frottement : m·dv/dt = mg − hv. La vitesse limite est v_lim = mg/h (when dv/dt = 0). La solution est une exponentielle qui tend vers v_lim.",
+formula:"f⃗ = −h·v⃗  (frottement fluide)\nChute avec frottement : m·v' = mg − hv\nVitesse limite : v_lim = mg/h"},
+
+{cat:"Mécanique",les:"Mouvement circulaire",yr:"2009,2011,2013,2016,2018,2020,2022,2024",
+f:"Accélération d'un solide en mouvement circulaire\nde rayon R à vitesse v :",
+ans:"a_N = v²/R = R·ω²  (normale, centripète)\na_T = dv/dt  (tangentielle)",
+wrong:["a = v²·R","a_N = v/R","a = R/v²"],
+why:"En mouvement circulaire, l'accélération a deux composantes : (1) Composante normale (centripète) : a_N = v²/R = Rω², dirigée vers le centre, responsable du changement de direction. (2) Composante tangentielle : a_T = dv/dt, responsable du changement de vitesse. En MCU (v=cte) : a_T = 0 et a = a_N = v²/R = Rω². Force centripète : F = ma_N = mv²/R.",
+formula:"a_N = v²/R = Rω²  (vers le centre)\na_T = dv/dt  (tangentiel)\na = √(a_N² + a_T²)  ;  F_centripète = mv²/R"},
+
+// ══════════════════════════════════════════════════════════
+// VIII. OSCILLATEUR MÉCANIQUE
+// ══════════════════════════════════════════════════════════
+{cat:"Mécanique",les:"Oscillateur mécanique — ressort",yr:"2008–2025",
+f:"Équation différentielle d'un oscillateur\nmasse-ressort sans frottement :",
+ans:"m·x'' + k·x = 0  →  x(t) = X_m·cos(ω₀t + φ)\nω₀ = √(k/m)",
+wrong:["m·x'' = k·x","m·x' + k·x = 0","k·x'' + m·x = 0"],
+why:"Pour une masse m attachée à un ressort de raideur k (oscillations horizontales) : la force de rappel F = −kx. PFD : mx'' = −kx → mx'' + kx = 0. Solution : x(t) = X_m·cos(ω₀t + φ). X_m = amplitude, ω₀ = pulsation propre, φ = phase initiale. Le système oscille indéfiniment (sans frottement). Conditions initiales : x(0) et v(0)=x'(0) déterminent X_m et φ.",
+formula:"mx'' + kx = 0  ↔  x'' + ω₀²x = 0\nω₀ = √(k/m)  ;  T₀ = 2π/ω₀ = 2π√(m/k)\nx(t) = X_m·cos(ω₀t+φ)"},
+
+{cat:"Mécanique",les:"Oscillateur mécanique — ressort",yr:"2008–2025",
+f:"Énergie mécanique totale d'un oscillateur\nmasse-ressort sans frottement :",
+ans:"E_m = ½mv² + ½kx² = ½kX_m² = constante",
+wrong:["E_m = ½mv² − ½kx²","E_m = mv + kx","E_m = ½mv²"],
+why:"Sans frottement, l'énergie mécanique se conserve : E_m = Ec + Ep_élastique = ½mv² + ½kx² = constante. Aux extrémités (x = ±X_m, v = 0) : E_m = ½kX_m². Au centre (x=0, v=v_max) : E_m = ½mv_max². Donc v_max = X_m·ω₀. La conservation de E_m permet de calculer la vitesse en tout point : v(x) = ω₀√(X_m²−x²).",
+formula:"E_m = ½mv² + ½kx² = ½kX_m² = cte\nv_max = X_m·ω₀\nv(x) = ω₀·√(X_m²−x²)"},
+
+{cat:"Mécanique",les:"Oscillateur mécanique — pendule",yr:"2008–2025",
+f:"Pulsation propre ω₀ et période T₀\nd'un pendule simple de longueur l :",
+ans:"ω₀ = √(g/l)  et  T₀ = 2π·√(l/g)",
+wrong:["ω₀ = √(l/g)","T₀ = 2π√(g/l)","ω₀ = l/g"],
+why:"Pour petites oscillations (θ << 1 rad) : l'équation du mouvement est θ'' + (g/l)θ = 0. Donc ω₀ = √(g/l). T₀ = 2π/ω₀ = 2π√(l/g). Propriété remarquable : T₀ ne dépend pas de la masse ni de l'amplitude (isochronisme, valable pour θ < 10°). Permet de mesurer g : g = 4π²l/T₀². Analogue électrique : LC avec ω₀ = 1/√(LC).",
+formula:"ω₀ = √(g/l)  ;  T₀ = 2π√(l/g)\ng = 4π²l/T₀²  (mesure de g)\nValide pour θ < 10° (petites oscillations)"},
+
+{cat:"Mécanique",les:"Oscillateur mécanique — pendule",yr:"2008–2025",
+f:"Équation différentielle du pendule simple\n(petites oscillations) :",
+ans:"d²θ/dt² + (g/l)·θ = 0  avec ω₀ = √(g/l)",
+wrong:["d²θ/dt² = g/l·θ","ml²·θ'' + mgl·θ = 0","d²θ/dt² + g·θ/l² = 0"],
+why:"Bilan des forces : poids P et tension T⃗. Projection sur l'axe tangentiel : m·l·θ'' = −mg·sinθ ≈ −mg·θ (pour θ petit, sinθ ≈ θ). D'où : θ'' + (g/l)θ = 0. C'est la même structure que l'oscillateur masse-ressort avec ω₀² = g/l. Solution : θ(t) = θ_m·cos(ω₀t + φ).",
+formula:"θ'' + (g/l)θ = 0  (petites oscillations)\nθ(t) = θ_m·cos(ω₀t + φ)\nω₀ = √(g/l)  ;  T₀ = 2π√(l/g)"},
+
+// ══════════════════════════════════════════════════════════
+// IX. ÉNERGIE MÉCANIQUE & TRAVAIL
+// ══════════════════════════════════════════════════════════
+{cat:"Mécanique",les:"Travail et énergie",yr:"2008–2025",
+f:"Travail W d'une force constante F⃗\nsur un déplacement d⃗ (angle α) :",
+ans:"W = F·d·cos(α) = F⃗·d⃗  [Joules]",
+wrong:["W = F·d·sin(α)","W = F/d","W = F²·d"],
+why:"Le travail est le produit scalaire de la force et du déplacement. W = F·d·cosα. Si α=0° (même direction) : W=Fd>0 (travail moteur). Si α=90° : W=0 (ex : réaction normale sur surface horizontale). Si α=180° (opposition) : W=−Fd<0 (travail résistant). Le signe détermine si la force accélère ou freine. [W] = J = N·m.",
+formula:"W = F·d·cosα = F⃗·d⃗  [J = N·m]\nW>0 : moteur (accélère)\nW<0 : résistant (freine)\nW=0 : force perpendiculaire"},
+
+{cat:"Mécanique",les:"Travail et énergie",yr:"2008–2025",
+f:"Travail du poids W_P\npour une variation de hauteur Δh :",
+ans:"W_P = m·g·Δh = m·g·(z_A − z_B)\nW_P > 0 si le corps descend",
+wrong:["W_P = m·g·z_B","W_P = −m·g·Δh toujours","W_P = m·g·sinθ·d"],
+why:"Le poids P⃗ = mg est vertical vers le bas. Son travail ne dépend que de la variation de hauteur : W_P = mg(z_A−z_B) = mgΔh. Si le corps descend (z_B < z_A) : W_P > 0 (travail moteur). Si le corps monte : W_P < 0 (travail résistant). Le poids est une force conservative (son travail ne dépend pas du chemin).",
+formula:"W_P = mg(zA − zB) = mgΔh\nDescente : W_P > 0\nMontée : W_P < 0\nÉp = mgz  (énergie potentielle de pesanteur)"},
+
+{cat:"Mécanique",les:"Travail et énergie",yr:"2008–2025",
+f:"Théorème de l'énergie cinétique (TEC) :",
+ans:"ΔEc = Ec_f − Ec_i = ΣW(toutes les forces)",
+wrong:["ΔEc = −ΣW","Ec = ½mv","ΔEc = ΣF"],
+why:"Le TEC est une formulation scalaire du PFD, très utile quand on veut trouver une vitesse sans connaître l'accélération. La variation d'énergie cinétique entre deux points est égale à la somme des travaux de TOUTES les forces (conservative et non-conservatives). ΔEc = ΣW. Si ΣW > 0 : le corps accélère. Si ΣW < 0 : il décélère.",
+formula:"ΔEc = Σ W(toutes les forces)\n½mv₂² − ½mv₁² = ΣW\nEc = ½mv²  [J]"},
+
+{cat:"Mécanique",les:"Travail et énergie",yr:"2008–2025",
+f:"Conservation de l'énergie mécanique\n(sans frottement) :",
+ans:"E_m = Ec + Ep = constante\n(si et seulement si les forces non-conservatives ne travaillent pas)",
+wrong:["Ec = Ep toujours","E_m = Ec seulement","E_m diminue toujours"],
+why:"L'énergie mécanique se conserve uniquement si les forces non-conservatives (frottement, résistance de l'air) ne travaillent pas (W_nc = 0). Dans ce cas : ΔE_m = 0 → Ec + Ep = constante. Si frottements présents : ΔE_m = W_nc < 0 (l'énergie mécanique diminue, convertie en chaleur). Critère puissant pour calculer des vitesses en fonction de la hauteur.",
+formula:"Sans frottement : E_m = Ec+Ep = cte\nAvec frottement : ΔE_m = W_frottements < 0\nE_m2 − E_m1 = W_nc"},
+
+{cat:"Mécanique",les:"Travail et énergie",yr:"2008–2025",
+f:"Puissance instantanée P d'une force F⃗\nsur un objet de vitesse v⃗ :",
+ans:"P = F⃗·v⃗ = F·v·cosα  [Watts]",
+wrong:["P = F·v²","P = F/v","P = F·t"],
+why:"La puissance est le travail fourni par unité de temps : P = dW/dt = F⃗·v⃗ = Fvcosα. [P] = W = J/s. Si F et v sont dans le même sens : P = Fv (positif, moteur). Puissance moyenne : P_moy = W/Δt. Puissance d'un moteur : P = C·ω (C = couple, ω = vitesse angulaire). Rendement : η = P_utile/P_absorbée ≤ 1.",
+formula:"P = F⃗·v⃗ = F·v·cosα  [W = J/s]\nP_moy = ΔE/Δt\nRendement : η = P_utile/P_totale"},
+
+// ══════════════════════════════════════════════════════════
+// X. CHIMIE — CINÉTIQUE CHIMIQUE
+// ══════════════════════════════════════════════════════════
+{cat:"Chimie",les:"Cinétique chimique",yr:"2008–2025",
+f:"Vitesse volumique de réaction v\npour aA + bB → cC + dD :",
+ans:"v = −(1/a)·d[A]/dt = −(1/b)·d[B]/dt = +(1/c)·d[C]/dt",
+wrong:["v = d[A]/dt","v = [A]·[B]","v = Δ[A]/Δt"],
+why:"La vitesse volumique v est définie avec les coefficients stœchiométriques pour être unique quelle que soit l'espèce étudiée. Le signe moins pour les réactifs (qui diminuent), le signe plus pour les produits (qui augmentent). Unité : mol·L⁻¹·s⁻¹. En pratique, v se calcule graphiquement comme la pente (avec signe) de la tangente à la courbe [réactif]=f(t).",
+formula:"v = −(1/a)d[A]/dt = +(1/c)d[C]/dt\n[v] = mol·L⁻¹·s⁻¹\nv = |pente tangente| / coefficient stœchio."},
+
+{cat:"Chimie",les:"Cinétique chimique",yr:"2008–2025",
+f:"Temps de demi-réaction t½ :\ndéfinition exacte ?",
+ans:"t½ = temps pour que [réactif limitant] atteigne [A]₀/2",
+wrong:["t½ = demi-vie de la réaction totale","t½ = temps quand v = v₀/2","t½ = τ du circuit RC"],
+why:"Le temps de demi-réaction t½ est le temps au bout duquel la concentration du réactif limitant a diminué de moitié. On le lit directement sur la courbe [A]=f(t) : c'est l'abscisse du point où [A] = [A]₀/2. Il permet de comparer les vitesses de réactions : petite t½ → réaction rapide. t½ dépend des conditions expérimentales (T, concentration, catalyseur).",
+formula:"t½ : [A](t½) = [A]₀/2\nLecture graphique : abscisse de [A]₀/2\nÀ t½ : τ = x½/x_max = 0.5"},
+
+{cat:"Chimie",les:"Cinétique chimique",yr:"2008–2025",
+f:"Taux d'avancement τ (taux de transformation)\nà l'instant t :",
+ans:"τ(t) = x(t)/x_max  (0 ≤ τ ≤ 1)\nτ = 1 : réaction totale",
+wrong:["τ = x_max/x(t)","τ = [produits]/[réactifs]","τ = Δ[A]/Δt"],
+why:"L'avancement x mesure la progression de la réaction. L'avancement maximal x_max correspond à l'épuisement du réactif limitant. Le taux τ = x/x_max est sans dimension. Si τ = 1 : la réaction est totale (le réactif limitant est entièrement consommé). Si τ < 1 : la réaction atteint un équilibre avant la fin. Dans les examens, on construit le tableau d'avancement pour calculer x et x_max.",
+formula:"τ = x(t)/x_max  ∈ [0, 1]\nτ = 1 : réaction totale\nτ < 1 : équilibre chimique\nTableau d'avancement : état initial → état x → état final"},
+
+{cat:"Chimie",les:"Cinétique chimique",yr:"2008–2025",
+f:"Facteurs cinétiques influençant la vitesse de réaction :",
+ans:"Concentration, Température, Catalyseur, Surface de contact",
+wrong:["Seulement la température","Pression seule","Volume du réacteur uniquement"],
+why:"4 facteurs principaux : (1) Concentration : ↑[réactifs] → ↑ fréquence des collisions → ↑v. (2) Température : ↑T → ↑énergie cinétique des molécules → plus de collisions efficaces → ↑v. (3) Catalyseur : fournit un chemin réactionnel différent d'énergie d'activation plus faible → ↑v sans être consommé. (4) Surface de contact : pour réactions hétérogènes, ↑surface → ↑v.",
+formula:"v ↑ si : [réactifs]↑, T↑, catalyseur, surface↑\nArrhenius : k = A·e^(−Ea/RT)\nCatalyseur : ↓Ea → ↑k → ↑v"},
+
+// ══════════════════════════════════════════════════════════
+// XI. ÉQUILIBRE CHIMIQUE
+// ══════════════════════════════════════════════════════════
+{cat:"Chimie",les:"Équilibre chimique",yr:"2008–2025",
+f:"Quotient de réaction Qr pour\naA + bB ⇌ cC + dD :",
+ans:"Qr = [C]ᶜ·[D]ᵈ / ([A]ᵃ·[B]ᵇ)\nÀ l'équilibre : Qr = Keq (constante)",
+wrong:["Qr = [A]ᵃ[B]ᵇ/[C]ᶜ[D]ᵈ","Qr = ([C]+[D])/([A]+[B])","Qr = Σ[produits]"],
+why:"Le quotient de réaction Qr est calculé comme K mais avec les concentrations ACTUELLES (pas forcément à l'équilibre). À l'équilibre, Qr = K. Si Qr < K : la réaction évolue dans le sens direct (→). Si Qr > K : dans le sens inverse (←). Si Qr = K : équilibre. Cette comparaison est essentielle pour prévoir le sens d'évolution d'un système chimique.",
+formula:"Qr = [C]ᶜ[D]ᵈ/([A]ᵃ[B]ᵇ)\nQr < K ⟹ sens → (direct)\nQr > K ⟹ sens ← (inverse)\nQr = K ⟹ équilibre"},
+
+{cat:"Chimie",les:"Équilibre chimique",yr:"2008–2025",
+f:"Principe de Le Chatelier (modération) :",
+ans:"Toute perturbation d'un équilibre provoque une évolution\nqui s'oppose à cette perturbation",
+wrong:["L'équilibre se déplace dans le même sens que la perturbation","La constante K change","La réaction s'arrête"],
+why:"Exemples d'application : (1) ↑[réactif] → le système consomme ce réactif → sens direct. (2) ↑T pour réaction exothermique → le système produit moins de chaleur → sens inverse. (3) ↑P (gaz) → le système diminue le volume → sens qui ↓ les moles gazeuses. (4) Ajout d'inerte → pas d'effet sur K (mais dilution possible). La constante K elle-même ne change qu'avec la température.",
+formula:"Perturbation → évolution opposée\n[A]↑ → consommation de A → sens →\nT↑ (exo) → sens ← (endothermique)"},
+
+{cat:"Chimie",les:"Équilibre chimique",yr:"2008–2025",
+f:"Constante d'équilibre Keq :\nprincipales propriétés ?",
+ans:"Keq dépend uniquement de la TEMPÉRATURE\n(pas des concentrations initiales ni du catalyseur)",
+wrong:["Keq dépend de [A]₀","Keq change avec le catalyseur","Keq = 1 toujours à l'équilibre"],
+why:"La constante d'équilibre Keq est une constante qui ne dépend que de la nature de la réaction et de la température. Si on change les concentrations initiales, le catalyseur, ou le volume du récipient, Keq ne change pas (bien que les positions d'équilibre changent). Seul un changement de TEMPÉRATURE modifie Keq. K grand (>>1) → équilibre favorisé dans le sens direct. K petit (<<1) → sens inverse favorisé.",
+formula:"Keq = f(T) uniquement\nK grand → réaction quasi-totale (côté produits)\nK petit → réaction peu avancée (côté réactifs)"},
+
+// ══════════════════════════════════════════════════════════
+// XII. ACIDE-BASE
+// ══════════════════════════════════════════════════════════
+{cat:"Chimie",les:"Acide-Base",yr:"2008–2025",
+f:"pH et concentration en ions H₃O⁺ :",
+ans:"pH = −log[H₃O⁺]  ↔  [H₃O⁺] = 10^(−pH)\n(pH<7 acide ; pH=7 neutre ; pH>7 basique à 25°C)",
+wrong:["pH = log[H₃O⁺]","pH = [H₃O⁺]","pH = −ln[H₃O⁺]"],
+why:"Le pH mesure l'acidité d'une solution aqueuse. L'échelle va de 0 (très acide) à 14 (très basique) à 25°C. pH = −log₁₀([H₃O⁺]) où [H₃O⁺] est en mol/L. Exemples : HCl 0.1 M → [H₃O⁺]=0.1 → pH=1. NaOH 0.1 M → [OH⁻]=0.1 → [H₃O⁺]=10⁻¹³ → pH=13. Eau pure : pH=7.",
+formula:"pH = −log[H₃O⁺]  ;  [H₃O⁺] = 10^(−pH)\npH + pOH = 14  (à 25°C)\npOH = −log[OH⁻]"},
+
+{cat:"Chimie",les:"Acide-Base",yr:"2008–2025",
+f:"Produit ionique de l'eau Ke (à 25°C) :",
+ans:"Ke = [H₃O⁺]·[OH⁻] = 10⁻¹⁴  (pKe = 14)",
+wrong:["Ke = [H₂O] = 1","Ke = 10⁻⁷","Ke = [H₃O⁺]+[OH⁻]"],
+why:"L'eau s'autoprotonise selon : 2H₂O ⇌ H₃O⁺ + OH⁻. La constante d'équilibre est Ke = [H₃O⁺][OH⁻] = 10⁻¹⁴ à 25°C. Propriété : pH + pOH = pKe = 14. Pour une solution neutre : [H₃O⁺] = [OH⁻] = 10⁻⁷ → pH = 7. Ke permet de calculer [OH⁻] à partir de [H₃O⁺] et vice versa. Ke augmente avec la température (la dissociation de l'eau est endothermique).",
+formula:"Ke = [H₃O⁺][OH⁻] = 10⁻¹⁴  (25°C)\npKe = 14  ;  pH + pOH = 14\nSolution neutre : [H₃O⁺] = 10⁻⁷  → pH = 7"},
+
+{cat:"Chimie",les:"Acide-Base",yr:"2008–2025",
+f:"pH d'un acide fort (HCl, HNO₃…)\nde concentration Ca :",
+ans:"[H₃O⁺] = Ca  →  pH = −log(Ca)\n(dissociation totale)",
+wrong:["pH = ½pKa − ½log Ca","[H₃O⁺] = √(Ka·Ca)","pH = pKa"],
+why:"Un acide fort se dissocie totalement : HCl + H₂O → H₃O⁺ + Cl⁻. Donc [H₃O⁺] = Ca (concentration initiale de l'acide fort). pH = −log(Ca). Exemples : HCl 0.01 M → pH = 2. HNO₃ 0.001 M → pH = 3. Important : valable seulement si Ca >> 10⁻⁷ (sinon il faut tenir compte de l'autoprotolyse de l'eau).",
+formula:"Acide fort : [H₃O⁺] = Ca  →  pH = −log Ca\nBase forte : [OH⁻] = Cb  →  pOH = −log Cb\npH = 14 − pOH = 14 + log Cb"},
+
+{cat:"Chimie",les:"Acide-Base",yr:"2008–2025",
+f:"pH d'un acide faible AH\nde concentration Ca et constante Ka :",
+ans:"[H₃O⁺] = √(Ka·Ca)  →  pH = ½(pKa − log Ca)",
+wrong:["[H₃O⁺] = Ka·Ca","pH = pKa − log Ca","pH = −log Ka"],
+why:"Un acide faible AH ne se dissocie que partiellement : AH + H₂O ⇌ A⁻ + H₃O⁺. Ka = [A⁻][H₃O⁺]/[AH]. Si [H₃O⁺] = x, [A⁻] = x, [AH] ≈ Ca−x ≈ Ca (acide faible : x << Ca). Ka ≈ x²/Ca → x = √(Ka·Ca). pH = −log x = ½(pKa − log Ca). Vérification : τ = [H₃O⁺]/Ca = √(Ka/Ca) << 1 pour acide faible.",
+formula:"[H₃O⁺] = √(Ka·Ca)\npH = ½(pKa − log Ca)\npH acide faible > pH acide fort (même Ca)\nVérif : τ = √(Ka/Ca) << 5% pour valider"},
+
+{cat:"Chimie",les:"Acide-Base",yr:"2008–2025",
+f:"Relation entre Ka et pKa d'un couple acide/base :",
+ans:"pKa = −log Ka  ↔  Ka = 10^(−pKa)\nAcide faible si pKa ∈ [0, 14]",
+wrong:["pKa = log Ka","Ka = 10^pKa","pKa = pH à l'équivalence"],
+why:"Ka est la constante d'acidité du couple AH/A⁻. Plus Ka est grand (pKa petit) → acide fort. Plus Ka est petit (pKa grand) → acide faible. À demi-neutralisation ([AH]=[A⁻]) : pH = pKa (équation de Henderson-Hasselbalch). Si pH > pKa : forme basique A⁻ dominante. Si pH < pKa : forme acide AH dominante. pKa est toujours donné dans les examens.",
+formula:"pKa = −log Ka  ;  Ka = 10^(−pKa)\npH = pKa ⟺ [AH] = [A⁻]  (demi-neutralisation)\nHenderson : pH = pKa + log([A⁻]/[AH])"},
+
+{cat:"Chimie",les:"Acide-Base",yr:"2008–2025",
+f:"Dosage acide-base : à l'équivalence,\nrelation entre les quantités n_acide et n_base ?",
+ans:"n_acide = n_base  (si monoacide/monobase)\nC_a·V_a = C_b·V_b",
+wrong:["C_a·V_b = C_b·V_a","n_acide = 2·n_base","C_a = C_b"],
+why:"À l'équivalence d'un dosage, les réactifs ont été versés en proportions stœchiométriques exactes. Pour un acide monoprotique et une base monoprotique : n_acide = n_base → Ca·Va = Cb·Vb. On peut ainsi calculer Ca si Cb (ou Vb à l'équivalence) est connu. Le point d'équivalence se détecte par indicateur coloré ou par saut de pH sur la courbe de dosage.",
+formula:"À l'équivalence : n_a = n_b\nCa·Va = Cb·Vb  (monoacide/monobase)\nPour diprotique : Ca·Va = 2·Cb·Vb"},
+
+// ══════════════════════════════════════════════════════════
+// XIII. OXYDORÉDUCTION
+// ══════════════════════════════════════════════════════════
+{cat:"Chimie",les:"Oxydoréduction",yr:"2008–2025",
+f:"Demi-équation d'oxydo-réduction\npour un couple Ox/Red :",
+ans:"Ox + n·e⁻ → Red  (réduction, gain d'électrons)\nRed → Ox + n·e⁻  (oxydation, perte d'électrons)",
+wrong:["Ox → Red + n·e⁻","Red + n·e⁻ → Ox","Ox + n·H⁺ → Red"],
+why:"Réduction : gain d'électrons (Ox + ne⁻ → Red). Oxydation : perte d'électrons (Red → Ox + ne⁻). Mémo : LEO dit GER (Loss of Electrons = Oxidation; Gain of Electrons = Reduction). Dans une réaction d'oxydo-réduction globale : l'oxydant est réduit ET le réducteur est oxydé. On combine les demi-équations en multipliant pour que les électrons s'annulent.",
+formula:"Réduction : Ox + ne⁻ → Red\nOxydation : Red → Ox + ne⁻\nLEO GER : perte e⁻ = oxydation, gain e⁻ = réduction"},
+
+{cat:"Chimie",les:"Oxydoréduction",yr:"2008–2025",
+f:"F.e.m. (force électromotrice) d'une pile électrochimique :",
+ans:"E°_pile = E°_cathode − E°_anode\n= E°(couple oxydant) − E°(couple réducteur)",
+wrong:["E° = E°_anode − E°_cathode","E° = E°₁ + E°₂","E° = E°_cathode / E°_anode"],
+why:"Une pile convertit l'énergie chimique en énergie électrique. La cathode est l'électrode de réduction (oxydant, potentiel le plus élevé). L'anode est l'électrode d'oxydation (réducteur, potentiel le plus bas). E°_pile = E°_cathode − E°_anode. Si E° > 0 : la réaction spontanée se produit dans le sens direct. Le potentiel standard E° est donné dans les tables (en V).",
+formula:"E°_pile = E°_cathode − E°_anode\nE°_pile > 0 ⟹ réaction spontanée\nÀ cathode : réduction (Ox + ne⁻ → Red)\nÀ anode : oxydation (Red → Ox + ne⁻)"},
+
+{cat:"Chimie",les:"Oxydoréduction",yr:"2008–2025",
+f:"Loi de Faraday (électrolyse) :\nmasse m déposée à l'électrode :",
+ans:"m = (M·I·Δt)/(n·F)\navec F = 96500 C/mol",
+wrong:["m = F·I·Δt/M","m = M·I/(n·F·Δt)","m = n·F/(M·I·Δt)"],
+why:"Dans une électrolyse, la charge Q = I·Δt (coulombs) traverse la cellule. Chaque mole d'électrons transporte F = 96500 C (constante de Faraday). Si la réaction d'électrode échange n électrons par ion, les moles d'ion déposées = Q/(n·F) = I·Δt/(n·F). La masse déposée : m = M × moles = M·I·Δt/(n·F). M est la masse molaire.",
+formula:"Q = I·Δt  [Coulombs]\nm = (M·I·Δt)/(n·F)  [g]\nF = 96500 C·mol⁻¹  (Faraday)\nn = nb d'électrons échangés"},
+
+{cat:"Chimie",les:"Oxydoréduction",yr:"2008–2025",
+f:"Équation de Nernst (potentiel réel d'une demi-cellule)\nà 25°C :",
+ans:"E = E° + (0.06/n)·log([Ox]/[Red])",
+wrong:["E = E° − (0.06/n)·log([Ox]/[Red])","E = E°·log([Ox]/[Red])","E = E° + n·0.06·log([Ox])"],
+why:"L'équation de Nernst donne le potentiel réel E d'une demi-cellule en fonction des concentrations : E = E° + (RT/nF)·ln([Ox]/[Red]). À T=25°C, RT/F = 0.0257 V, et en passant aux log₁₀ (×2.303) : E = E° + (0.0592/n)·log([Ox]/[Red]) ≈ E° + (0.06/n)·log([Ox]/[Red]). La f.e.m. réelle d'une pile est E_pile = E_cathode − E_anode (avec Nernst).",
+formula:"E = E° + (0.06/n)·log([Ox]/[Red])  (25°C)\nE_pile = E_cathode − E_anode  (Nernst)"},
+
+]; // END BANK
+
+// ═══════════════════════
+const CATS=["Tout",...new Set(BANK.map(q=>q.cat))];
+let deck=[],idx=0,correct=0,wrong=0,wrongCards=[],answered=false,activeCat="Tout";
+
+document.getElementById('totalQ').textContent=BANK.length;
+
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+
+// Build filters
+(()=>{
+  const el=document.getElementById('ftabs');
+  CATS.forEach(c=>{
+    const cnt=c==='Tout'?BANK.length:BANK.filter(q=>q.cat===c).length;
+    const b=document.createElement('button');
+    b.className='ftab'+(c==='Tout'?' on':'');
+    b.textContent=`${c} (${cnt})`;
+    b.onclick=()=>{
+      activeCat=c;
+      document.querySelectorAll('.ftab').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');
+      startQuiz();
+    };
+    el.appendChild(b);
+  });
+})();
+
+function buildDeck(cat){const base=cat==='Tout'?BANK:BANK.filter(q=>q.cat===cat);return shuffle([...base]);}
+
+function startQuiz(){
+  deck=buildDeck(activeCat);idx=0;correct=0;wrong=0;wrongCards=[];
+  updateScore();
+  document.getElementById('done').classList.remove('show');
+  document.getElementById('qcard').style.display='block';
+  document.getElementById('nb').classList.remove('show');
+  showQ();
+}
+
+function showQ(){
+  if(idx>=deck.length){showDone();return;}
+  answered=false;
+  const q=deck[idx];
+  document.getElementById('qnum').textContent=`Q ${idx+1} / ${deck.length}`;
+  document.getElementById('qyr').textContent=q.yr;
+  document.getElementById('qles').textContent=q.les;
+  document.getElementById('qcat').textContent=q.cat;
+  document.getElementById('qf').textContent=q.f;
+  document.getElementById('expl').classList.remove('show');
+  document.getElementById('nb').classList.remove('show');
+  const ti=document.getElementById('ti');
+  ti.value='';ti.className='tin';ti.disabled=false;
+  document.getElementById('tb').disabled=false;
+
+  const choices=shuffle([q.ans,...q.wrong.slice(0,3)]);
+  const keys=['A','B','C','D'];
+  const oel=document.getElementById('opts');
+  oel.innerHTML='';
+  choices.forEach((txt,i)=>{
+    const b=document.createElement('button');
+    b.className='opt';
+    b.innerHTML=`<span class="ok">${keys[i]}</span><span>${txt}</span>`;
+    b.onclick=()=>pickOpt(b,txt,q);
+    oel.appendChild(b);
+  });
+
+  updateProg();
+  const card=document.getElementById('qcard');
+  card.style.animation='none';void card.offsetHeight;
+  card.style.animation='cin .4s cubic-bezier(.22,1,.36,1) both';
+}
+
+function checkTyped(){
+  if(answered)return;
+  const val=document.getElementById('ti').value.trim().toLowerCase();
+  if(!val)return;
+  const q=deck[idx];
+  const aw=q.ans.toLowerCase().split(/[\s,;]+/).filter(w=>w.length>2);
+  const mv=val.split(/[\s,;]+/).filter(w=>aw.some(a=>a.includes(w)||w.includes(a)));
+  const isRight=mv.length>=Math.max(1,Math.floor(aw.length*0.3));
+  document.getElementById('ti').className='tin '+(isRight?'ok':'bad');
+  document.getElementById('ti').disabled=true;
+  document.getElementById('tb').disabled=true;
+  reveal(q,isRight);
+}
+
+function pickOpt(btn,chosen,q){
+  if(answered)return;
+  const isRight=chosen===q.ans;
+  document.querySelectorAll('.opt').forEach(o=>{
+    const txt=o.querySelector('span:last-child').textContent;
+    if(txt===q.ans)o.classList.add('good');
+    else if(o===btn&&!isRight)o.classList.add('fail');
+    else o.classList.add('dim');
+    o.disabled=true;
+  });
+  reveal(q,isRight);
+}
+
+function reveal(q,isRight){
+  if(answered)return;answered=true;
+  if(isRight){correct++;}else{wrong++;wrongCards.push(q);}
+  updateScore();
+  const ev=document.getElementById('ev');
+  ev.className='ev '+(isRight?'ok':'bad');
+  ev.textContent=isRight?'✓ Correct ! Parfait.':'✗ Incorrect — Voici l\'explication complète :';
+  document.getElementById('ew').textContent=q.why;
+  document.getElementById('ef').textContent=q.formula||'';
+  document.getElementById('expl').classList.add('show');
+  document.getElementById('nb').classList.add('show');
+}
+
+function nextQ(){idx++;showQ();}
+
+function updateScore(){
+  document.getElementById('sc').textContent=correct;
+  document.getElementById('sw').textContent=wrong;
+  const t=correct+wrong;
+  document.getElementById('sp').textContent=t?Math.round(correct/t*100):'—';
+}
+
+function updateProg(){
+  document.getElementById('pf').style.width=deck.length?(idx/deck.length*100)+'%':'0%';
+  document.getElementById('pt').textContent=`${idx+1} / ${deck.length}`;
+}
+
+function showDone(){
+  document.getElementById('qcard').style.display='none';
+  document.getElementById('nb').classList.remove('show');
+  document.getElementById('done').classList.add('show');
+  const t=correct+wrong,pct=t?Math.round(correct/t*100):0;
+  let m='😬',ti='À réviser…';
+  if(pct===100){m='🏆';ti='Parfait !';}
+  else if(pct>=85){m='🔥';ti='Excellent !';}
+  else if(pct>=70){m='💪';ti='Très bien !';}
+  else if(pct>=50){m='📚';ti='Bon début !';}
+  document.getElementById('dm').textContent=m;
+  document.getElementById('dt').textContent=ti;
+  document.getElementById('ds').textContent=`${correct}/${t} correctes · ${pct}% · Physique-Chimie 2BAC PC`;
+  setTimeout(()=>{document.getElementById('dbf').style.width=pct+'%';},80);
+}
+function restart(){document.getElementById('done').classList.remove('show');document.getElementById('qcard').style.display='block';startQuiz();}
+function reviewWrong(){
+  if(!wrongCards.length){restart();return;}
+  deck=shuffle([...wrongCards]);idx=0;correct=0;wrong=0;wrongCards=[];
+  updateScore();
+  document.getElementById('done').classList.remove('show');
+  document.getElementById('qcard').style.display='block';
+  document.getElementById('nb').classList.remove('show');
+  showQ();
+}
+document.getElementById('ti').addEventListener('keydown',e=>{if(e.key==='Enter')checkTyped();});
+startQuiz();
+</script>
+</body>
+</html>
